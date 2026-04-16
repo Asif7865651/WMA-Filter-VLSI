@@ -1,0 +1,34 @@
+original
+iverilog -o baseline_test wma_filter.v wma_filter_tb.v
+vvp baseline_test
+gtkwave simulation.vcd
+yosys -p "read_verilog wma_filter.v; hierarchy -check -top wma_filter; proc; opt; techmap; stat; ltp"
+
+
+pipelined
+iverilog -o pipe_test wma_filter_pipelined.v wma_filter_pipelined_tb.v
+vvp pipe_test
+gtkwave simulation_pipelined.vcd
+yosys -p "read_verilog wma_filter_pipelined.v; hierarchy -check -top wma_filter_pipelined; proc; opt; techmap; stat; ltp"
+
+
+unfolded
+iverilog -o unfold_test wma_unfolded.v wma_unfolded_tb.v
+vvp unfold_test
+gtkwave unfolded.vcd
+yosys -p "read_verilog wma_unfolded.v; hierarchy -check -top wma_unfolded; proc; opt; techmap; stat; ltp"
+
+
+folded
+iverilog -o fold_test wma_folded.v wma_folded_tb.v
+vvp fold_test
+gtkwave folded.vcd
+yosys -p "read_verilog wma_folded.v; hierarchy -check -top wma_folded; proc; opt; techmap; stat; ltp"
+
+
+retiming
+iverilog -o retime_test wma_retimed.v wma_retimed_tb.v
+vvp retime_test
+gtkwave retimed.vcd
+
+yosys -p "read_verilog wma_retimed.v; hierarchy -check -top wma_retimed; proc; opt; techmap; stat; ltp"
